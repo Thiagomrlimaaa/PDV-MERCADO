@@ -1,0 +1,1529 @@
+# PRD — SaaS de Gestão Inteligente para Pequenos Mercados
+
+**Versão:** 1.0
+**Status:** Documento-base de requisitos
+**Tipo:** SaaS Multi-tenant
+**Público-alvo:** Pequenos mercados, minimercados, hortifrútis, sacolões e pequenos supermercados
+
+---
+
+# 1. Visão do Produto
+
+O sistema será uma plataforma SaaS de gestão para pequenos estabelecimentos varejistas, inicialmente focada em mercados, minimercados e hortifrútis.
+
+O produto terá como núcleo:
+
+* PDV;
+* Controle de estoque;
+* Compras;
+* Fornecedores;
+* Caixa;
+* Financeiro;
+* Relatórios;
+* Dashboard gerencial;
+* Análise de vendas;
+* Alertas inteligentes;
+* Operação offline.
+
+O diferencial do produto será utilizar os dados gerados pelas operações para transformar informações de vendas, estoque e financeiro em **indicadores e recomendações para o gestor**.
+
+### Conceito
+
+> O sistema não deve apenas registrar vendas. Deve ajudar o proprietário a entender o negócio e tomar decisões.
+
+---
+
+# 2. Objetivos do Produto
+
+## 2.1 Objetivo principal
+
+Permitir que pequenos varejistas controlem sua operação de maneira simples, rápida e confiável, utilizando um único sistema.
+
+## 2.2 Objetivos secundários
+
+* Reduzir erros de operação;
+* Reduzir perdas;
+* Melhorar controle de estoque;
+* Identificar produtos mais vendidos;
+* Identificar produtos parados;
+* Identificar produtos com risco de ruptura;
+* Melhorar controle financeiro;
+* Facilitar compras;
+* Melhorar análise de margem;
+* Ajudar o proprietário na tomada de decisões;
+* Permitir operação mesmo em caso de perda temporária de internet.
+
+---
+
+# 3. Público-alvo
+
+## 3.1 Público inicial
+
+* Mercadinhos;
+* Minimercados;
+* Hortifrútis;
+* Sacolões;
+* Pequenos supermercados;
+* Pequenos estabelecimentos de bairro.
+
+## 3.2 Público futuro
+
+* Redes pequenas;
+* Distribuidoras;
+* Lojas de conveniência;
+* Açougues;
+* Padarias;
+* Pequenos varejistas especializados.
+
+O MVP deverá permanecer focado no pequeno varejo.
+
+---
+
+# 4. Atores do Sistema
+
+## 4.1 Proprietário
+
+Responsável pelo estabelecimento.
+
+Pode:
+
+* visualizar indicadores;
+* visualizar faturamento;
+* consultar vendas;
+* consultar estoque;
+* consultar financeiro;
+* consultar relatórios;
+* cadastrar usuários;
+* configurar o estabelecimento;
+* configurar produtos;
+* alterar preços;
+* consultar auditoria;
+* administrar permissões;
+* visualizar recomendações.
+
+---
+
+## 4.2 Administrador
+
+Responsável pela administração operacional.
+
+Pode executar a maioria das operações administrativas, conforme permissões definidas pelo proprietário.
+
+---
+
+## 4.3 Gerente
+
+Responsável pela gestão diária.
+
+Pode:
+
+* acompanhar vendas;
+* acompanhar estoque;
+* realizar compras;
+* consultar produtos;
+* realizar inventário;
+* acompanhar caixa;
+* visualizar relatórios;
+* acompanhar perdas;
+* acompanhar indicadores.
+
+Operações críticas deverão respeitar permissões.
+
+---
+
+## 4.4 Operador de caixa
+
+Responsável pelas vendas.
+
+Pode:
+
+* abrir caixa;
+* realizar vendas;
+* receber pagamentos;
+* cancelar itens conforme permissão;
+* consultar produtos;
+* realizar sangria conforme permissão;
+* realizar suprimento conforme permissão;
+* fechar caixa.
+
+Não deverá possuir acesso administrativo completo.
+
+---
+
+## 4.5 Estoquista
+
+Responsável pelo estoque.
+
+Pode:
+
+* consultar estoque;
+* registrar entradas;
+* registrar ajustes;
+* realizar inventário;
+* consultar produtos;
+* registrar perdas;
+* consultar movimentações.
+
+---
+
+## 4.6 Plataforma SaaS
+
+Ator interno da própria plataforma.
+
+Responsável por:
+
+* gerenciamento de tenants;
+* planos;
+* assinaturas;
+* limites;
+* cobrança;
+* monitoramento;
+* suporte;
+* suspensão de contas;
+* configurações globais.
+
+---
+
+# 5. Módulos do Sistema
+
+O sistema será dividido inicialmente nos seguintes módulos:
+
+```text
+PLATAFORMA
+│
+├── Autenticação
+├── Empresas / Tenants
+├── Usuários
+├── Permissões
+│
+├── Produtos
+├── Categorias
+├── Estoque
+├── Compras
+├── Fornecedores
+│
+├── PDV
+├── Caixa
+├── Pagamentos
+│
+├── Clientes
+├── Financeiro
+├── Perdas
+│
+├── Dashboard
+├── Relatórios
+├── Analytics
+│
+├── Auditoria
+├── Notificações
+│
+└── Configurações
+```
+
+---
+
+# 6. Requisitos Funcionais
+
+## RF-001 — Cadastro da empresa
+
+O sistema deverá permitir o cadastro de uma empresa.
+
+Dados mínimos:
+
+* Razão social;
+* Nome fantasia;
+* CNPJ;
+* Endereço;
+* Telefone;
+* E-mail;
+* Configurações fiscais;
+* Configurações comerciais.
+
+---
+
+## RF-002 — Usuários
+
+O sistema deverá permitir:
+
+* criar usuários;
+* editar usuários;
+* ativar/desativar usuários;
+* redefinir senha;
+* associar perfil;
+* associar permissões;
+* consultar histórico.
+
+---
+
+## RF-003 — Produtos
+
+O sistema deverá permitir:
+
+* cadastrar produtos;
+* editar produtos;
+* ativar/desativar produtos;
+* cadastrar código de barras;
+* cadastrar SKU;
+* definir categoria;
+* definir unidade;
+* cadastrar custo;
+* cadastrar preço;
+* definir estoque mínimo;
+* definir estoque máximo;
+* definir produto pesável;
+* definir produto perecível;
+* controlar validade;
+* definir fornecedor principal.
+
+---
+
+# 7. Requisitos específicos para hortifruti
+
+O sistema deverá suportar:
+
+* produtos vendidos por unidade;
+* produtos vendidos por peso;
+* quilograma;
+* grama;
+* caixa;
+* dúzia;
+* unidade;
+* conversão de unidades;
+* perdas;
+* produtos perecíveis;
+* controle de validade.
+
+Exemplo:
+
+```text
+Banana Prata
+
+Unidade de estoque: KG
+Preço de venda: R$ 6,99/kg
+Estoque atual: 83 kg
+Estoque mínimo: 30 kg
+```
+
+---
+
+# 8. Estoque
+
+O sistema deverá permitir:
+
+* entrada de estoque;
+* saída de estoque;
+* ajuste;
+* inventário;
+* transferência;
+* consulta de saldo;
+* histórico de movimentações;
+* controle de estoque mínimo;
+* controle de estoque máximo;
+* controle de perdas;
+* controle de validade;
+* consulta de produtos parados.
+
+Toda alteração relevante de estoque deverá gerar movimentação rastreável.
+
+---
+
+# 9. Compras
+
+O sistema deverá permitir:
+
+* cadastrar fornecedores;
+* criar pedido de compra;
+* adicionar produtos;
+* definir quantidades;
+* registrar preço de compra;
+* registrar entrada;
+* atualizar estoque;
+* atualizar custo;
+* consultar histórico de preços.
+
+O sistema deverá armazenar histórico de compras para permitir análises futuras.
+
+---
+
+# 10. Fornecedores
+
+Cada fornecedor deverá possuir:
+
+* identificação;
+* CNPJ/CPF quando aplicável;
+* telefone;
+* e-mail;
+* endereço;
+* produtos fornecidos;
+* histórico de compras;
+* preços praticados;
+* última compra.
+
+---
+
+# 11. PDV
+
+O PDV deverá priorizar:
+
+> **velocidade, simplicidade e operação com poucos cliques.**
+
+Funcionalidades:
+
+* abertura de caixa;
+* identificação do operador;
+* leitura de código de barras;
+* busca de produto;
+* venda por quantidade;
+* venda por peso;
+* desconto;
+* acréscimo;
+* cancelamento de item;
+* cancelamento de venda;
+* suspensão de venda;
+* recuperação de venda;
+* identificação de cliente;
+* fechamento de venda.
+
+---
+
+# 12. Formas de pagamento
+
+O sistema deverá inicialmente suportar:
+
+* dinheiro;
+* PIX;
+* cartão de débito;
+* cartão de crédito;
+* múltiplas formas de pagamento.
+
+O sistema deverá calcular automaticamente o troco quando aplicável.
+
+---
+
+# 13. Caixa
+
+O sistema deverá permitir:
+
+### Abertura
+
+* informar valor inicial;
+* registrar operador;
+* registrar data/hora.
+
+### Operações
+
+* vendas;
+* sangria;
+* suprimento;
+* ajustes autorizados.
+
+### Fechamento
+
+O sistema deverá apresentar:
+
+* valor esperado;
+* valor informado;
+* diferença;
+* vendas por pagamento;
+* sangrias;
+* suprimentos;
+* total do período.
+
+---
+
+# 14. Sangria
+
+Toda sangria deverá registrar:
+
+* valor;
+* motivo;
+* usuário;
+* data;
+* hora;
+* caixa.
+
+Operações críticas poderão exigir autorização de gerente ou administrador.
+
+---
+
+# 15. Suprimento
+
+Todo suprimento deverá registrar:
+
+* valor;
+* motivo;
+* usuário;
+* data;
+* hora;
+* caixa.
+
+---
+
+# 16. Cancelamentos
+
+Cancelamentos deverão possuir regras de permissão.
+
+Exemplo:
+
+### Operador
+
+Pode cancelar item antes do fechamento.
+
+### Gerente
+
+Pode cancelar venda após determinadas etapas.
+
+### Administrador/Proprietário
+
+Pode realizar operações críticas.
+
+Toda operação deverá gerar registro de auditoria.
+
+---
+
+# 17. Clientes
+
+O sistema deverá permitir cadastro opcional de clientes.
+
+Dados:
+
+* nome;
+* CPF, quando aplicável;
+* telefone;
+* e-mail;
+* endereço;
+* histórico de compras.
+
+O cadastro de cliente não deverá ser obrigatório para vendas comuns, salvo quando exigido por alguma operação fiscal ou comercial.
+
+---
+
+# 18. Financeiro
+
+O módulo deverá permitir:
+
+* contas a pagar;
+* contas a receber;
+* receitas;
+* despesas;
+* categorias;
+* fluxo de caixa;
+* histórico;
+* relatórios financeiros.
+
+O financeiro deverá ser integrado às vendas e compras quando aplicável.
+
+---
+
+# 19. Dashboard
+
+O dashboard do proprietário deverá apresentar:
+
+### Indicadores principais
+
+* faturamento;
+* número de vendas;
+* ticket médio;
+* margem;
+* produtos vendidos;
+* produtos mais vendidos;
+* vendas por horário;
+* vendas por dia;
+* vendas por categoria.
+
+### Comparações
+
+* hoje x ontem;
+* semana atual x semana anterior;
+* mês atual x mês anterior;
+* período atual x período anterior.
+
+---
+
+# 20. Inteligência de vendas
+
+O sistema deverá analisar automaticamente os dados.
+
+Categorias:
+
+### Produtos campeões
+
+Produtos com alto volume de vendas.
+
+### Produtos em crescimento
+
+Produtos com aumento significativo de vendas.
+
+### Produtos em queda
+
+Produtos com redução significativa.
+
+### Produtos parados
+
+Produtos sem movimentação por determinado período.
+
+### Produtos em risco
+
+Produtos com estoque próximo de ruptura.
+
+### Produtos de alta margem
+
+Produtos que contribuem significativamente para a margem.
+
+---
+
+# 21. Análise de perdas
+
+O sistema deverá permitir registrar:
+
+* produto;
+* quantidade;
+* motivo;
+* custo;
+* data;
+* responsável.
+
+Motivos possíveis:
+
+* vencimento;
+* deterioração;
+* quebra;
+* perda operacional;
+* ajuste;
+* outros.
+
+O sistema deverá apresentar:
+
+> Quantidade perdida + custo da perda + percentual sobre estoque/vendas.
+
+---
+
+# 22. Alertas inteligentes
+
+O sistema poderá gerar alertas como:
+
+### Estoque
+
+> Produto X está abaixo do estoque mínimo.
+
+### Ruptura
+
+> Produto X pode acabar em aproximadamente 1 dia.
+
+### Produto parado
+
+> Produto X não registra vendas há 30 dias.
+
+### Margem
+
+> A margem do produto X caiu.
+
+### Perdas
+
+> As perdas aumentaram em relação ao período anterior.
+
+### Vendas
+
+> O faturamento está abaixo da média histórica.
+
+---
+
+# 23. Análise de produtos relacionados
+
+O sistema deverá futuramente identificar produtos frequentemente vendidos juntos.
+
+Exemplo:
+
+```text
+Produto A
+     +
+Produto B
+     =
+Alta frequência de compra conjunta
+```
+
+Possíveis utilizações:
+
+* organização de loja;
+* promoção;
+* venda combinada;
+* posicionamento de produtos.
+
+---
+
+# 24. Curva ABC
+
+O sistema deverá classificar produtos por relevância.
+
+Exemplo:
+
+### Classe A
+
+Produtos responsáveis pela maior parcela da movimentação/receita.
+
+### Classe B
+
+Produtos de relevância intermediária.
+
+### Classe C
+
+Produtos de baixa representatividade.
+
+A classificação deverá ser configurável conforme o indicador analisado.
+
+---
+
+# 25. Sugestão de compras
+
+O sistema deverá futuramente calcular recomendações considerando:
+
+* estoque atual;
+* estoque mínimo;
+* histórico de vendas;
+* velocidade de venda;
+* sazonalidade;
+* prazo do fornecedor;
+* estoque desejado.
+
+Exemplo:
+
+> Recomendação: comprar 80 unidades do produto X.
+
+A recomendação deverá ser apresentada como **sugestão**, nunca como decisão automática obrigatória.
+
+---
+
+# 26. Previsão de demanda
+
+Funcionalidade posterior ao MVP.
+
+O sistema deverá utilizar histórico de vendas para estimar demanda futura.
+
+Possíveis variáveis:
+
+* dia da semana;
+* período;
+* sazonalidade;
+* histórico;
+* promoções;
+* feriados.
+
+A precisão da previsão deverá ser monitorada.
+
+---
+
+# 27. Assistente inteligente
+
+Funcionalidade futura.
+
+O usuário poderá perguntar:
+
+> “Qual produto mais cresceu este mês?”
+
+> “Por que minhas vendas caíram?”
+
+> “O que está parado no estoque?”
+
+> “O que devo comprar?”
+
+> “Qual categoria possui maior margem?”
+
+O sistema deverá responder utilizando exclusivamente dados autorizados daquele tenant.
+
+---
+
+# 28. Relatórios
+
+O sistema deverá disponibilizar:
+
+* relatório de vendas;
+* produtos vendidos;
+* estoque;
+* movimentações;
+* compras;
+* fornecedores;
+* caixa;
+* financeiro;
+* margem;
+* perdas;
+* operadores;
+* clientes;
+* curva ABC.
+
+Formatos futuros:
+
+* PDF;
+* Excel;
+* CSV.
+
+---
+
+# 29. Requisitos Não Funcionais
+
+## RNF-001 — Performance
+
+Operações críticas do PDV deverão possuir baixa latência.
+
+O sistema deverá priorizar respostas rápidas em:
+
+* busca de produtos;
+* leitura de código de barras;
+* inclusão de item;
+* cálculo da venda;
+* finalização.
+
+---
+
+## RNF-002 — Disponibilidade
+
+O sistema deverá possuir alta disponibilidade para operações online.
+
+O PDV deverá continuar funcionando durante interrupções temporárias de internet.
+
+---
+
+## RNF-003 — Escalabilidade
+
+A arquitetura deverá permitir crescimento de:
+
+* empresas;
+* usuários;
+* caixas;
+* produtos;
+* vendas;
+* movimentações.
+
+---
+
+## RNF-004 — Segurança
+
+O sistema deverá seguir boas práticas de segurança e princípios do OWASP.
+
+Deverá existir:
+
+* autenticação segura;
+* autorização;
+* isolamento de tenant;
+* proteção contra ataques comuns;
+* rate limiting;
+* logs;
+* auditoria;
+* HTTPS;
+* gerenciamento seguro de secrets.
+
+---
+
+## RNF-005 — Backup
+
+O banco deverá possuir:
+
+* backup automático;
+* retenção;
+* cópia externa;
+* criptografia;
+* recuperação;
+* testes periódicos de restauração.
+
+---
+
+## RNF-006 — Observabilidade
+
+Deverão existir:
+
+* logs estruturados;
+* monitoramento;
+* alertas;
+* health checks;
+* rastreamento de erros;
+* métricas.
+
+---
+
+## RNF-007 — Usabilidade
+
+O sistema deverá priorizar:
+
+* poucos cliques;
+* linguagem simples;
+* interface limpa;
+* atalhos de teclado;
+* feedback visual;
+* mensagens de erro claras.
+
+---
+
+# 30. Permissões
+
+O sistema deverá implementar RBAC.
+
+Exemplo:
+
+| Recurso       | Proprietário | Gerente  | Caixa    | Estoque  |
+| ------------- | ------------ | -------- | -------- | -------- |
+| Dashboard     | Sim          | Sim      | Limitado | Limitado |
+| Produtos      | Sim          | Sim      | Consulta | Sim      |
+| Vendas        | Sim          | Sim      | Sim      | Consulta |
+| Cancelamento  | Sim          | Sim      | Limitado | Não      |
+| Estoque       | Sim          | Sim      | Consulta | Sim      |
+| Compras       | Sim          | Sim      | Não      | Sim      |
+| Financeiro    | Sim          | Sim      | Não      | Não      |
+| Usuários      | Sim          | Limitado | Não      | Não      |
+| Auditoria     | Sim          | Sim      | Não      | Não      |
+| Configurações | Sim          | Limitado | Não      | Não      |
+
+As permissões deverão ser granulares.
+
+Exemplos:
+
+```text
+products.create
+products.update
+products.delete
+
+sales.create
+sales.cancel
+
+cash.open
+cash.withdraw
+cash.supply
+cash.close
+
+stock.adjust
+stock.inventory
+
+reports.view
+financial.view
+users.manage
+```
+
+---
+
+# 31. Multi-tenancy
+
+O sistema deverá ser multi-tenant desde o início.
+
+Cada empresa será um tenant isolado.
+
+Estrutura conceitual:
+
+```text
+Tenant A
+├── Usuários
+├── Produtos
+├── Estoque
+├── Vendas
+├── Caixas
+└── Financeiro
+
+Tenant B
+├── Usuários
+├── Produtos
+├── Estoque
+├── Vendas
+├── Caixas
+└── Financeiro
+```
+
+Toda entidade pertencente a uma empresa deverá possuir referência ao tenant quando aplicável.
+
+O backend deverá garantir isolamento.
+
+O frontend jamais deverá ser responsável pelo isolamento dos dados.
+
+---
+
+# 32. Multi-filial
+
+Não será obrigatório para o MVP inicial, mas a arquitetura deverá permitir futuramente:
+
+```text
+Empresa
+│
+├── Loja 01
+├── Loja 02
+└── Loja 03
+```
+
+O estoque e caixa deverão poder ser associados à filial futuramente.
+
+---
+
+# 33. Requisitos do modo offline
+
+O PDV deverá possuir operação offline-first.
+
+Quando a internet estiver disponível:
+
+```text
+PDV
+ ↓
+API
+ ↓
+Banco
+```
+
+Quando a internet cair:
+
+```text
+PDV
+ ↓
+IndexedDB
+ ↓
+Fila local
+```
+
+Quando a internet retornar:
+
+```text
+Fila local
+ ↓
+Sincronização
+ ↓
+API
+ ↓
+Banco
+```
+
+---
+
+# 34. Dados disponíveis offline
+
+O PDV deverá armazenar localmente apenas os dados necessários para operação.
+
+Possíveis dados:
+
+* produtos;
+* códigos de barras;
+* preços;
+* categorias;
+* configurações necessárias;
+* dados necessários para venda;
+* fila de operações pendentes.
+
+Não deverá armazenar localmente informações administrativas desnecessárias.
+
+---
+
+# 35. Sincronização
+
+Cada operação offline deverá possuir identificador único.
+
+Exemplo:
+
+```text
+operation_id
+tenant_id
+device_id
+created_at
+operation_type
+payload
+status
+```
+
+Estados:
+
+```text
+PENDING
+SYNCING
+SYNCED
+FAILED
+CONFLICT
+```
+
+O sistema deverá evitar duplicação de vendas durante sincronizações ou retries.
+
+---
+
+# 36. Idempotência
+
+Operações críticas deverão possuir mecanismos de idempotência.
+
+Exemplo:
+
+Se uma venda for enviada duas vezes por causa de uma falha de conexão, o backend deverá reconhecer que se trata da mesma operação e não registrar duas vendas.
+
+---
+
+# 37. Conflitos de sincronização
+
+O sistema deverá possuir estratégia para conflitos.
+
+Exemplos:
+
+* alteração de preço;
+* alteração de estoque;
+* produto desativado;
+* venda offline concorrente.
+
+As regras deverão ser definidas antes da implementação definitiva do mecanismo offline.
+
+---
+
+# 38. Auditoria
+
+O sistema deverá registrar ações críticas.
+
+Exemplo:
+
+```text
+Usuário:
+João
+
+Ação:
+Alteração de preço
+
+Produto:
+Arroz 5kg
+
+Antes:
+R$ 24,90
+
+Depois:
+R$ 26,90
+
+Data:
+12/08/2026 14:30
+```
+
+A auditoria deverá ser protegida contra alterações indevidas.
+
+---
+
+# 39. Segurança do tenant
+
+Toda requisição deverá ser validada considerando:
+
+```text
+Usuário
+   ↓
+Tenant
+   ↓
+Permissão
+   ↓
+Recurso
+   ↓
+Operação
+```
+
+Nunca deverá ser possível acessar um recurso pertencente a outro tenant apenas alterando um ID na URL.
+
+---
+
+# 40. Regras de negócio principais
+
+## RN-001
+
+Toda venda deverá pertencer a um tenant.
+
+## RN-002
+
+Toda venda deverá estar vinculada a um caixa quando aplicável.
+
+## RN-003
+
+Uma venda concluída não poderá ser simplesmente apagada.
+
+Ela deverá possuir fluxo de cancelamento/estorno.
+
+## RN-004
+
+Movimentações de estoque não deverão ser apagadas fisicamente sem controle.
+
+## RN-005
+
+Alterações críticas deverão gerar auditoria.
+
+## RN-006
+
+Cancelamentos deverão respeitar permissões.
+
+## RN-007
+
+Sangrias deverão ser registradas.
+
+## RN-008
+
+Suprimentos deverão ser registrados.
+
+## RN-009
+
+O fechamento do caixa deverá registrar o resultado final.
+
+## RN-010
+
+O sistema deverá manter histórico de preços.
+
+## RN-011
+
+O estoque deverá ser derivado de movimentações confiáveis.
+
+## RN-012
+
+Produtos inativos não deverão aparecer para venda normal.
+
+## RN-013
+
+Uma operação offline sincronizada não poderá ser processada novamente.
+
+## RN-014
+
+Usuários não poderão acessar dados de outro tenant.
+
+## RN-015
+
+Operações críticas deverão possuir autorização adequada.
+
+---
+
+# 41. Critérios de aceite do MVP
+
+O MVP somente deverá ser considerado pronto quando:
+
+## Autenticação
+
+* [ ] Usuário consegue criar conta;
+* [ ] Empresa consegue criar ambiente;
+* [ ] Usuário consegue entrar;
+* [ ] Usuário consegue recuperar senha;
+* [ ] Permissões funcionam.
+
+## Produtos
+
+* [ ] Produto pode ser cadastrado;
+* [ ] Produto pode ser editado;
+* [ ] Código de barras funciona;
+* [ ] Produto pode ser desativado;
+* [ ] Preço funciona corretamente.
+
+## Estoque
+
+* [ ] Entrada funciona;
+* [ ] Saída funciona;
+* [ ] Ajuste funciona;
+* [ ] Histórico funciona;
+* [ ] Estoque não apresenta inconsistências.
+
+## Compras
+
+* [ ] Fornecedor pode ser cadastrado;
+* [ ] Compra pode ser registrada;
+* [ ] Entrada atualiza estoque;
+* [ ] Custo é registrado.
+
+## PDV
+
+* [ ] Caixa pode ser aberto;
+* [ ] Produto pode ser inserido;
+* [ ] Quantidade pode ser alterada;
+* [ ] Venda pode ser finalizada;
+* [ ] Pagamento funciona;
+* [ ] Troco funciona;
+* [ ] Venda é registrada;
+* [ ] Estoque é atualizado.
+
+## Caixa
+
+* [ ] Sangria funciona;
+* [ ] Suprimento funciona;
+* [ ] Fechamento funciona;
+* [ ] Diferença é calculada.
+
+## Offline
+
+* [ ] PDV funciona sem internet;
+* [ ] Venda fica armazenada localmente;
+* [ ] Internet retorna;
+* [ ] Venda é sincronizada;
+* [ ] Venda não é duplicada;
+* [ ] Usuário consegue identificar estado da sincronização.
+
+## Dashboard
+
+* [ ] Faturamento aparece;
+* [ ] Número de vendas aparece;
+* [ ] Ticket médio aparece;
+* [ ] Produtos mais vendidos aparecem;
+* [ ] Comparação de períodos funciona.
+
+## Segurança
+
+* [ ] Tenant A não acessa dados do Tenant B;
+* [ ] Permissões são respeitadas;
+* [ ] Operações críticas são auditadas.
+
+---
+
+# 42. MVP — Escopo oficial
+
+O MVP será composto por:
+
+```text
+┌───────────────────────────────────────┐
+│             MVP                       │
+├───────────────────────────────────────┤
+│ Autenticação                           │
+│ Multi-tenant                           │
+│ Usuários e permissões                 │
+│                                       │
+│ Produtos                              │
+│ Categorias                            │
+│ Código de barras                      │
+│                                       │
+│ Estoque                               │
+│ Compras                               │
+│ Fornecedores                          │
+│                                       │
+│ PDV                                   │
+│ Caixa                                 │
+│ Pagamentos                            │
+│                                       │
+│ Dashboard                             │
+│ Relatórios básicos                    │
+│ Auditoria                             │
+│                                       │
+│ Offline-first                         │
+│ Backup                                │
+│ Monitoramento                         │
+└───────────────────────────────────────┘
+```
+
+---
+
+# 43. Pós-MVP
+
+Depois da validação do produto:
+
+### Versão 1.1
+
+* [ ] Financeiro avançado;
+* [ ] Controle de perdas;
+* [ ] Curva ABC;
+* [ ] Alertas inteligentes;
+* [ ] Comparação de fornecedores.
+
+### Versão 1.2
+
+* [ ] Sugestão de compras;
+* [ ] Produtos relacionados;
+* [ ] Análise de margem;
+* [ ] Análise de horários de pico.
+
+### Versão 2.0
+
+* [ ] Previsão de demanda;
+* [ ] Machine Learning;
+* [ ] Assistente inteligente;
+* [ ] Perguntas em linguagem natural;
+* [ ] Recomendações automáticas.
+
+---
+
+# 44. Arquitetura tecnológica inicial
+
+## Frontend
+
+```text
+Next.js
+React
+TypeScript
+Tailwind CSS
+shadcn/ui
+TanStack Query
+React Hook Form
+Zod
+PWA
+IndexedDB
+```
+
+## Backend
+
+```text
+Python
+Django
+Django REST Framework
+PostgreSQL
+Redis
+Celery
+```
+
+## Infraestrutura
+
+```text
+Docker
+GitHub
+GitHub Actions
+Cloudflare
+Object Storage
+Sentry
+Backup automatizado
+```
+
+## Testes
+
+```text
+Pytest
+Django Test Framework
+Playwright
+```
+
+---
+
+# 45. Arquitetura inicial
+
+O projeto deverá começar como **Modular Monolith**.
+
+```text
+backend/
+│
+├── apps/
+│   ├── accounts/
+│   ├── tenants/
+│   ├── users/
+│   ├── products/
+│   ├── inventory/
+│   ├── suppliers/
+│   ├── purchases/
+│   ├── sales/
+│   ├── pos/
+│   ├── cash/
+│   ├── customers/
+│   ├── finance/
+│   ├── reports/
+│   ├── analytics/
+│   ├── notifications/
+│   └── audit/
+│
+├── config/
+├── common/
+└── manage.py
+```
+
+Não haverá microsserviços inicialmente.
+
+---
+
+# 46. Prioridades do produto
+
+A ordem de prioridade deverá ser:
+
+### P0 — Obrigatório
+
+* Segurança;
+* Multi-tenancy;
+* Produtos;
+* Estoque;
+* PDV;
+* Caixa;
+* Vendas;
+* Offline;
+* Sincronização;
+* Auditoria;
+* Backup.
+
+### P1 — Alta prioridade
+
+* Compras;
+* Fornecedores;
+* Dashboard;
+* Relatórios;
+* Financeiro;
+* Perdas.
+
+### P2 — Diferencial
+
+* Curva ABC;
+* Alertas;
+* Sugestão de compras;
+* Produtos relacionados;
+* Análise de margem.
+
+### P3 — Futuro
+
+* Machine Learning;
+* Previsão de demanda;
+* IA;
+* Assistente inteligente;
+* Aplicativo mobile.
+
+---
+
+# 47. Princípios do produto
+
+O desenvolvimento deverá seguir estes princípios:
+
+1. **Simplicidade para o operador.**
+2. **Dados confiáveis para o gestor.**
+3. **Segurança por padrão.**
+4. **Offline-first no PDV.**
+5. **Multi-tenancy desde o início.**
+6. **Auditoria das operações críticas.**
+7. **Backup e recuperação como requisitos fundamentais.**
+8. **Arquitetura preparada para escala.**
+9. **Não adicionar complexidade sem necessidade.**
+10. **Automatizar decisões apenas quando houver dados confiáveis.**
+
+---
+
+# 48. Definição de sucesso do produto
+
+O produto será considerado bem-sucedido quando um proprietário conseguir responder rapidamente:
+
+> Quanto vendi hoje?
+
+> Quanto estou ganhando?
+
+> O que mais vende?
+
+> O que está parado?
+
+> O que está acabando?
+
+> Onde estou perdendo dinheiro?
+
+> O que preciso comprar?
+
+> Qual produto possui maior margem?
+
+> Como minhas vendas estão comparadas ao período anterior?
+
+E, futuramente:
+
+> **O que eu deveria fazer agora?**
+
+Esse último ponto representa o objetivo de longo prazo do produto.
+
+---
+
+# 49. Próxima etapa técnica
+
+Após a aprovação deste PRD, a sequência recomendada será:
+
+```text
+PRD
+ ↓
+Arquitetura
+ ↓
+Modelo de dados
+ ↓
+Diagrama ER
+ ↓
+Casos de uso
+ ↓
+API
+ ↓
+Design System
+ ↓
+UX/UI
+ ↓
+Sprint 01
+ ↓
+Desenvolvimento
+ ↓
+Testes
+ ↓
+Homologação
+ ↓
+Deploy
+```
+
+O PRD deverá ser tratado como documento vivo. Alterações futuras deverão ser registradas como novas versões ou decisões arquiteturais, evitando mudanças silenciosas de requisitos.
